@@ -1,0 +1,248 @@
+:root {
+  --very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --white: hsl(0, 0%, 100%);
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: var(--white);
+}
+
+button {
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--light-grayish-blue);
+  padding: 20px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  max-width: 650px;
+  border-radius: 10px;
+  box-shadow: 6px 6px 5px hsla(0, 0%, 0%, 0.02);
+  line-height: 1.5;
+
+}
+
+.img-container {
+  border-radius: 10px 0 0 10px;
+  overflow: hidden;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .img-container img {
+  transform: scale(1.1);
+}
+
+
+
+/* content */
+.card .content {
+  background: var(--white);
+  padding: 32px 40px;
+  border-radius: 0 10px 10px 0;
+}
+
+.card .title {
+  font-size: 20px;
+  color: var(--very-dark-grayish-blue);
+  margin-bottom: 12px;
+}
+
+
+.card .text {
+  color: var(--desaturated-dark-blue);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+
+
+.card .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.footer .author {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.author-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+@media (width < 800px) {
+  .card {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    overflow: hidden;
+
+  }
+
+  .img-container {
+    border-radius: 0;
+    height: 180px;
+  }
+
+  .content {
+    border-radius: 0;
+    padding: 30px 28px 20px;
+  }
+
+
+  .title {
+    font-size: 15px;
+  }
+
+  .text {
+    margin-bottom: 30px;
+  }
+} /* media end */
+
+
+
+.author-name {
+  color: var(--very-dark-grayish-blue);
+}
+
+.publish-date {
+  color: var(--grayish-blue);
+}
+
+
+
+
+.btn {
+  background: var(--light-grayish-blue);
+  padding: 4px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--desaturated-dark-blue);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--desaturated-dark-blue);
+  color: var(--light-grayish-blue);
+}
+
+/* sosial linker - med funksjonalitet */
+.social-links a {
+  width: 24px;
+}
+.share-section {
+  position: relative;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 40px;
+  border-radius: 10px;
+  background: var(--very-dark-grayish-blue);
+  box-shadow: 0 5px 20px #0003;
+
+
+  --scale: 0;
+  --translateX: -50%;
+  --translateY: 0;
+
+  position: absolute;
+  bottom: calc(100% + 10px);
+  transform: translate(var(--translateX), var(--translateY)) scale(var(--scale));
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+
+}
+
+.social-links.active {
+  --scale: 1;
+}
+
+@media (width < 800px) {
+  .share-section {
+    position: static;
+    z-index: 1;
+  }
+
+
+  .social-links {
+    height: 100px;
+    align-items: flex-start;
+    bottom: -100px;
+    left: -40px;
+    right: -40px;
+    border-radius: 0;
+    z-index: -1;
+
+
+    --scale: 1;
+    --translateX: 0;
+    --translateY: 100%;
+    transform: translate(var(--translateX), var(--translateY)) scale(var(--scale));
+  }
+
+  .social-links.active {
+    --translateY: -50%;
+    transform: translate(var(--translateX), var(--translateY)) scale(var(--scale));
+  }
+} /* media end */
+
+
+.social-links span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: var(--grayish-blue);
+  margin-right: 5px;
+}
+
+.title:hover,
+.author-name:hover {
+  filter: invert(1);
+}
+
+.social-links img:hover {
+  transform: scale(1.2);
+}
